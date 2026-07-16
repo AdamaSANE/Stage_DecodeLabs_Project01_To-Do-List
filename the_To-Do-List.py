@@ -30,3 +30,43 @@ def get_all_tasks():
     Emulates a 'SELECT *' SQL operation.
     """
     return my_tasks
+
+
+# =====================================================================
+# VIEW: User Interface (Console Display & Interactions)
+# =====================================================================
+
+def display_menu():
+    """Prints the command-line interface menu."""
+    print("\n" + "=" * 40)
+    print("      DECODELABS TO-DO SYSTEM v1.0      ")
+    print("=" * 40)
+    print("1. Add a New Task")
+    print("2. View All Tasks")
+    print("3. Exit System")
+    print("-" * 40)
+
+
+def view_tasks_ui():
+    """Displays stored tasks using a professional Iterator Protocol."""
+    tasks = get_all_tasks()
+    
+    if not tasks:
+        print("\n[INFO] Your database is empty. No tasks found.")
+        return
+
+    print("\n--- CURRENT TASK REGISTRY ---")
+    # Professional Polish: Utilizing enumerate() for clean index tracking
+    for index, task in enumerate(tasks, start=1):  #
+        print(f"[{index}] ID: {task['id']} | Task: {task['task']}")
+    print("-" * 29)
+
+
+def add_task_ui():
+    """Handles terminal input and bridges it to the Data Model."""
+    task_name = input("\nEnter task description: ").strip()
+    if task_name:
+        saved_task = add_task(task_name)
+        print(f"\n[SUCCESS] Saved: ID {saved_task['id']} -> '{saved_task['task']}'")
+    else:
+        print("\n[ERROR] Task description cannot be empty!")

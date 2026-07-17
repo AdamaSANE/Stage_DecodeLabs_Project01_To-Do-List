@@ -70,3 +70,27 @@ def add_task_ui():
         print(f"\n[SUCCESS] Saved: ID {saved_task['id']} -> '{saved_task['task']}'")
     else:
         print("\n[ERROR] Task description cannot be empty!")
+
+# =====================================================================
+# CONTROLLER: Application Lifecycle
+# =====================================================================
+
+def main():
+    """Main application loop managing program state."""
+    while True:
+        display_menu()
+        choice = input("Enter choice (1-3): ").strip()
+
+        if choice == "1":
+            add_task_ui()
+        elif choice == "2":
+            view_tasks_ui()
+        elif choice == "3":
+            print("\nShutting down backend memory engine. Goodbye!")
+            break
+        else:
+            print("\n[INVALID] Please select a valid option (1, 2, or 3).")
+
+
+if __name__ == "__main__":  #[cite: 1]
+    main()
